@@ -1,0 +1,16 @@
+/* Q18. Find the Sum of n Natural Numbers */
+
+
+#include<iostream>
+using namespace std;
+int main(){
+    int n,sum=0;
+    
+    cout<<"\nEnter A Positive no.: ";
+    cin>>n;
+    for(int i=1;i<=n;i++){
+        sum+=i;
+    }
+    cout<<"\nSum Of First "<< n << " natuaral numbers is:  " << sum;
+  return 0;
+}

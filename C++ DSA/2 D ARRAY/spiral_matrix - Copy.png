@@ -1,0 +1,3 @@
+
+@echo off
+start "" "IMAGE_BAR\spiral_matrix.png"

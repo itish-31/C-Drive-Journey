@@ -1,0 +1,561 @@
+/* Q. Single Inheritance: Vehicle(Base)-> Car (Derived) */
+
+#include<iostream>
+using namespace std;
+class Vehicle{
+    protected:
+    string brand , model;
+    int year;
+    
+    public:
+    void Setdata(string b, string m, int y){
+        brand=b;
+        model=m;
+        year=y;
+    }
+    void Displaydata(){
+        cout<<"\nVehicle Details: ";
+        cout<<"\nBrand: "<<brand;
+        cout<<"\nModel: "<<model;
+        cout<<"\nYear: "<<year;
+    }
+};
+class Car : public Vehicle{
+    private:
+    string fuelType;
+    
+    public:
+    void setFuel(string Fuel){
+        fuelType=Fuel;
+    }
+    
+    void displayCarDetails(){
+        Displaydata();//calls Base Class Function
+        cout<<"\nFuel Type: "<<fuelType<<endl;
+    }
+};
+
+int main(){
+    Car c1;
+    c1.Setdata("TOYOTA","FORTUNER",2023);
+    c1.setFuel("DIESEL");
+    c1.displayCarDetails();
+    return 0;
+}
+
+/* 
+1) Imheritance:
+Car Inherits from Vehicle using public access -> so it can access Setdata() and Displaydata() functions.
+
+2) Data Members
+Vehicle:brand,model,year
+Car:fuelType
+
+3)Member Functions:
+Setdata()->sets vehicle Details
+setFuel()->sets car Specific Details
+displayCarDetails()-> displays all info (calls base+ own)
+
+OUTPUT:
+
+Vehicle Info:
+Brand: Toyota
+Model: Fortuner
+Year: 2022
+Fuel Type: Diesel
+ */
+
+
+/* Q.13 Multilevel Inheritance: Person -> Employee -> Manager */
+
+#include<iostream>
+using namespace std;
+
+//Base class
+class Person{
+    protected:
+    string name;
+    int age;
+    public:
+    void setPersonDetails(string n , int a){
+        name=n;
+        age=a;
+    }
+    void displayPersonDetails(){
+        cout<<"\nName: "<<name;
+        cout<<"\nAge: "<<age;
+    }
+    
+};
+
+//Inheritance Class
+
+class Employee : public Person{
+    protected:
+    int employeeID;
+    float salary;
+    public:
+    void setEmployeeDetails(int id, float sal){
+        employeeID=id;
+        salary=sal;
+    }
+    void displayEmployeeDetails(){
+        cout<<"\nEmployee ID: "<<employeeID;
+        cout<<"\nSalary: $"<<salary;
+    }
+};
+
+//Derived Class
+class Manager: public Employee{
+    private:
+    string department;
+    public:
+    void setManagerDetails(string dept){
+        department=dept;
+    }
+    void displayManagerDetails(){
+        displayPersonDetails();
+        displayEmployeeDetails();
+        cout<<"\nDepartment: "<<department;
+    }
+};
+
+//Main Function
+
+int main(){
+    Manager m1;
+    m1.setPersonDetails("Singh Kashish",24);
+    m1.setEmployeeDetails(123,75000.00);
+    m1.setManagerDetails("CSE-AIML");
+    
+    cout<<"\nMANAGER DETAILS: ";
+    m1.displayManagerDetails();
+    
+    return 0;
+}
+
+/* 
+
+1) Inheritance:
+Multilevel: Person -> Employee -> Manager
+
+2) Data Members
+Person: name,age
+Employee: employeeID, salary
+MAnager: department
+
+3) Member Functions:
+setPersonDetails() and displayPersonDetails() -> Base class
+setEmployeeDetails() and displayEmployeeDetails() -> Intermediate class
+setManagerDetails() and displayManagerDetails() -> Derived class
+
+4) Program flow:
+-Manager object m1 is created
+-Set person , employee , and manager specific data.
+-Display all inherited and class-specific info.
+
+Output:
+
+MANAGER DETAILS: 
+Name: Singh Kashish
+Age: 24
+Employee ID: 123
+Salary: $75000
+Department: CSE-AIML
+
+*/
+
+/* 
+Q. Multiple Inheritance: Addition + Subtraction → Calculator
+
+This program demonstrates multiple inheritance in C++. 
+We have:
+- Class Addition: handles addition of two numbers
+- Class Subtraction: handles subtraction of two numbers
+- Class Calculator: inherits from both and displays results
+*/
+
+#include <iostream>
+using namespace std;
+
+// Base class for Addition
+class Addition {
+protected:
+    int num1, num2;
+
+public:
+    void setAdditionValues(int a, int b) {
+        num1 = a;
+        num2 = b;
+    }
+
+    int add() {
+        return num1 + num2;
+    }
+};
+
+// Base class for Subtraction
+class Subtraction {
+protected:
+    int num3, num4;
+
+public:
+    void setSubtractionValues(int c, int d) {
+        num3 = c;
+        num4 = d;
+    }
+
+    int subtract() {
+        return num3 - num4;
+    }
+};
+
+// Derived class using Multiple Inheritance
+class Calculator : public Addition, public Subtraction {
+public:
+    void displayResults() {
+        cout << "\nAddition Result: " << add();
+        cout << "\nSubtraction Result: " << subtract() << endl;
+    }
+};
+
+// Main Function
+int main() {
+    Calculator calc;
+
+    // Setting values
+    calc.setAdditionValues(10, 5);       // 10 + 5 = 15
+    calc.setSubtractionValues(20, 6);    // 20 - 6 = 14
+
+    // Displaying results
+    cout << "CALCULATOR RESULTS:";
+    calc.displayResults();
+
+    return 0;
+}
+
+/* 
+
+1)Multiple Inheritance Used:
+Calculator inherits from both Addition and Subtraction.
+
+2)Function Responsibilities:
+setAdditionValues() and add() handle addition logic.
+setSubtractionValues() and subtract() handle subtraction logic.
+displayResults() in Calculator calls both base class functions.
+
+3)Program Flow:
+Values are assigned through setters.
+Results are printed using the derived class function.
+
+OUTPUT:
+CALCULATOR RESULTS:
+Addition Result: 15
+Subtraction Result: 14
+*/
+
+
+
+/* 
+Q.16 Multiple Inheritance: Person + Employee → Manager
+
+This program demonstrates multiple inheritance in C++. 
+We have:
+- Class Person: handles name of a person
+- Class Employee: handles salary
+- Class Manager: inherits from both and adds department
+*/
+
+#include <iostream>
+using namespace std;
+
+// Base class: Person
+class Person {
+protected:
+    string name;
+
+public:
+    void setName(string n) {
+        name = n;
+    }
+
+    void displayName() {
+        cout << "Name: " << name << endl;
+    }
+};
+
+// Base class: Employee
+class Employee {
+protected:
+    float salary;
+
+public:
+    void setSalary(float s) {
+        salary = s;
+    }
+
+    void displaySalary() {
+        cout << "Salary: $" << salary << endl;
+    }
+};
+
+// Derived class: Manager (inherits from Person and Employee)
+class Manager : public Person, public Employee {
+private:
+    string department;
+
+public:
+    void setDepartment(string d) {
+        department = d;
+    }
+
+    void displayDetails() {
+        cout << "\nMANAGER DETAILS:\n";
+        displayName();         // From Person
+        displaySalary();       // From Employee
+        cout << "Department: " << department << endl;
+    }
+};
+
+// Main function
+int main() {
+    Manager m1;
+
+    // Setting values
+    m1.setName("Kashish Singh");
+    m1.setSalary(90000.50);
+    m1.setDepartment("CSE-AI");
+
+    // Displaying details
+    m1.displayDetails();
+
+    return 0;
+}
+
+/*
+
+1) Inheritance Type:
+- Multiple Inheritance: Manager inherits from both Person and Employee
+
+2) Data Members:
+- Person: name
+- Employee: salary
+- Manager: department
+
+3) Member Functions:
+- setName(), displayName() — from Person
+- setSalary(), displaySalary() — from Employee
+- setDepartment(), displayDetails() — in Manager
+
+4) Output:
+
+MANAGER DETAILS:
+Name: Singh Kashish
+Salary: $90000.5
+Department: CSE-AI
+
+*/
+
+
+
+/* 
+Q.17 Hierarchical Inheritance:
+Base -> Arithmetic
+Derived -> Addition,Subtraction
+This program shows hierarchical inheritance where two classes 
+(Addition & Subtraction) inherit from a single base class (Arithmetic).
+*/
+
+#include<iostream>
+using namespace std;
+
+// Base Class
+class Arithmetic {
+protected:
+    int num1, num2;
+
+public:
+    void setValues(int a, int b) {
+        num1 = a;
+        num2 = b;
+    }
+};
+
+// Derived Class 1: Performs Addition
+class Addition : public Arithmetic {
+public:
+    void displayAddition() {
+        int result = num1 + num2;
+        cout << "Addition Result: " << result << endl;
+    }
+};
+
+// Derived Class 2: Performs Subtraction
+class Subtraction : public Arithmetic {
+public:
+    void displaySubtraction() {
+        int result = num1 - num2;
+        cout << "Subtraction Result: " << result << endl;
+    }
+};
+
+// Main Function
+int main() {
+    Addition addObj;
+    Subtraction subObj;
+
+    // Setting values for both objects
+    addObj.setValues(15, 5);     // 15 + 5
+    subObj.setValues(20, 8);     // 20 - 8
+
+    // Displaying results
+    cout << "RESULTS USING HIERARCHICAL INHERITANCE:\n";
+    addObj.displayAddition();
+    subObj.displaySubtraction();
+
+    return 0;
+}
+
+/*
+
+1) Inheritance Type:
+Hierarchical – Multiple derived classes (Addition, Subtraction) inherit from one base class (Arithmetic)
+
+2) Data Members:
+Base (Arithmetic): num1, num2
+
+3) Member Functions:
+- setValues(): common in base class
+- displayAddition(): specific to Addition class
+- displaySubtraction(): specific to Subtraction class
+
+4) Output:
+
+RESULTS USING HIERARCHICAL INHERITANCE:
+Addition Result: 20
+Subtraction Result: 12
+
+*/
+
+
+/*
+Q.18 Multilevel Inheritance: 
+Vehicle → Car → SportsCar
+
+This program demonstrates how one class inherits from another,
+which in turn is inherited by a third class.
+*/
+
+#include <iostream>
+using namespace std;
+
+// Base class
+class Vehicle {
+protected:
+    string make, model;
+
+public:
+    void setVehicleDetails(string mk, string mdl) {
+        make = mk;
+        model = mdl;
+    }
+
+    void displayVehicle() {
+        cout << "Vehicle Make: " << make << endl;
+        cout << "Vehicle Model: " << model << endl;
+    }
+};
+
+// Derived class from Vehicle
+class Car : public Vehicle {
+protected:
+    string carType;
+    int speed;
+
+public:
+    void setCarDetails(string type, int spd) {
+        carType = type;
+        speed = spd;
+    }
+
+    void displayCar() {
+        displayVehicle(); // Call base class function
+        cout << "Car Type: " << carType << endl;
+        cout << "Car Speed: " << speed << " km/h" << endl;
+    }
+};
+
+// Derived class from Car
+class SportsCar : public Car {
+private:
+    string engineType;
+
+public:
+    void setSportsCarDetails(string eng) {
+        engineType = eng;
+    }
+
+    void displaySportsCar() {
+        displayCar(); // Call parent class function
+        cout << "Engine Type: " << engineType << endl;
+    }
+};
+
+// Main function
+int main() {
+    SportsCar sc;
+
+    // Set data using all levels
+    sc.setVehicleDetails("Lamborghini", "Huracan");
+    sc.setCarDetails("Coupe", 320);
+    sc.setSportsCarDetails("V10 Petrol");
+
+    // Display all information
+    cout << "SPORTS CAR DETAILS:" << endl;
+    sc.displaySportsCar();
+
+    return 0;
+}
+
+/*
+
+1) Inheritance Structure:
+Vehicle → Car → SportsCar
+
+2) Data Members:
+- Vehicle: make, model
+- Car: carType, speed
+- SportsCar: engineType
+
+3) Member Functions:
+- Each class has setters and display functions.
+- displaySportsCar() calls all inherited display functions.
+
+4) Output:
+
+SPORTS CAR DETAILS:
+Vehicle Make: Lamborghini
+Vehicle Model: Huracan
+Car Type: Coupe
+Car Speed: 320 km/h
+Engine Type: V10 DIesel
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

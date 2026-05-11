@@ -1,0 +1,491 @@
+/* Write a C++ program to print your
+a. Roll_num
+b. name
+take the input from the user.. */
+
+#include<iostream>
+using namespace std;
+int main(){
+string name;
+int roll;
+cout<<"\nEnter Your Name: ";
+getline(cin,name);
+cout<<"\nEnter Your Roll no: ";
+cin>>roll;
+cout<<"\nDisplay Of Data:\n\t";
+cout<<"\tName Of Student:  " <<name<<endl;
+cout<<"\t\tRoll No:  "<<roll<<endl;
+
+    return 0;
+}
+/* 1)Header and Namespace
+#include<iostream> used to include standard input-output  functions.
+using namespace std; allows us to use cin cout without writing std::
+
+2) Variable Declaration
+string name; for storing user name and int roll ; for storing roll number
+
+3) Input Handling 
+getline(cin,name); allows multi word name input 
+cin>>roll; is used to take integer input for roll no.
+
+4) Output:
+uses cout to display both name and roll number clearly with labels.
+
+5) Program Flow:
+input-> processing -> Output -> End
+
+
+Enter Your Name: Ananya Gupta
+
+Enter Your Roll no: 45
+
+Display Of Data:
+        Name Of Student: Ananya Gupta
+        Roll No: 45
+*/
+
+
+
+/* 16. Write a C++ program to Check if a number is even or odd, take user input. */
+#include<iostream>
+using namespace std;
+int main(){
+    int num;
+    cout<<"\nEnter The No: ";
+    cin>>num;
+    if(num%2==0){
+        cout<<"\nNo. Is EVEN";
+    }else{
+        cout<<"\nNo. Is Odd";
+    }
+    return 0;
+}
+/* 
+1) Header And Namespace
+#include<iostream> used to include standard input output functions.
+using namespace std; allows us to use cin cout without writing std;;
+
+2) Variable Declaration
+int num; for storing user number entered
+
+3) Input Handling 
+cin>>num; is used to take integer input from the user.
+
+4) If-Else Condition Check:
+   The program checks if the number is divisible by 2 using (num % 2 == 0).
+   - If true, it prints "No. is EVEN"
+   - Else, it prints "No. is ODD"
+
+5) Program Flow:
+input-> Condition check -> Output -> End
+
+Sample Output: 
+
+Enter The No: 3
+No. Is Odd
+*/ 
+
+
+/*  Q17. Find the Largest of Two Numbers */
+
+#include<iostream>
+using namespace std;
+int main(){
+    int a,b;
+    cout<<"\nEnter First No: ";
+    cin>>a;
+    cout<<"\nEnter Second No: ";
+    cin>>b;
+    if(a>b){
+        cout<<"\nLargest Number Is: "<<a;
+    }else if(b>a){
+        cout<<"\nLargest Number Is: "<<b;
+    }else{
+        cout<<"\nBoth Numbers Are Equal.";
+    }
+    return 0;
+}
+/* 
+ 1) Header and Namespace
+ #include<iostream> includes Standard Input Output Functions
+ using namespace std; helps avoiding wring std:: every time
+ 
+ 2) Variable Declaration
+ Two integer Variables a nad b are declared to store input numbers 
+ 
+ 3) Input Handling
+ cin>>a>>b; takes both numbers from user
+ 
+ 4) Conditional logic
+ Uses if,else if,and else to compare and display the largest(or equality)
+ 
+ 5)Program Flow:
+ Input -> Comparison -> Output -> End
+ 
+ Enter first number: 5
+Enter second number: 8
+Largest number is: 8
+ */
+
+
+/* Q18. Find the Sum of n Natural Numbers */
+
+
+#include<iostream>
+using namespace std;
+int main(){
+    int n,sum=0;
+    
+    cout<<"\nEnter A Positive no.: ";
+    cin>>n;
+    for(int i=1;i<=n;i++){
+        sum+=i;
+    }
+    cout<<"\nSum Of First "<< n << " natuaral numbers is:  " << sum;
+  return 0;
+}
+/*
+1) Header And Namespace
+#include<iostream> and using namespace std; for input/output
+
+2) Variable Declaration
+
+int n for integer input value
+int sum =0; to accumulate the total
+
+3) Input Handling 
+Takes a single positive integer from the user
+
+4) Loop Logic
+Adds number from 1 to n into sum
+
+5) Program flow
+input -> Loop/Processing -> Output -> End 
+
+Enter a positive number: 5
+Sum of first 5 natural numbers is: 15
+*/
+
+/* Write a C++ program to Check whether an input number is Prime or not with user
+input.*/
+
+#include<iostream>
+using namespace std;
+
+int main(){
+    int n,i,divisor=0;
+    
+    cout<<"\nEnter Positive number: ";
+    cin>>n;
+     if(n<=1){
+         cout<<"\nNot A Prime Number.";
+     }
+    else{
+        for(i=2;i<=n/2;i++){
+            if(n%i==0){
+                divisor=1;
+                break;
+            }
+        }
+    }
+        
+        if (divisor==0){
+            cout<<"\nIt Is a Prime Number";
+        }
+        else{
+            cout<<"\nNot a Prime Number";
+        }
+            return 0;
+        }
+    
+/* 
+1)Header And Namespace
+#include<iostream> and using namespace std; to enable input output.
+
+2) Variable Declaration
+int n for input number
+int i for loop
+int divisor to check if any divisor exists
+
+3) Input Handling
+cin>>n; gets input from user
+
+4) Logic:
+if num<=1 , its not prime by defination
+Loop checks divisibility from 2 to num/2
+if divisible by any number , its not prime
+Else , its prime
+
+5)Program Flow
+
+input -> Conditions -> Loop Checks -> Output -> End
+
+Enter a positive number: 9
+Not a Prime Number.
+ */
+
+/* Write a C++ program to swap two numbers, take user input. */
+
+
+#include<iostream>
+using namespace std;
+
+int main() {
+    int a, b, temp;
+
+    cout << "\nEnter first number (a): ";
+    cin >> a;
+
+    cout << "Enter second number (b): ";
+    cin >> b;
+
+    // Swapping logic using temp variable
+    temp = a;
+    a = b;
+    b = temp;
+
+    cout << "\nAfter Swapping:\n";
+    cout << "a = " << a << "\n";
+    cout << "b = " << b << "\n";
+
+    return 0;
+}
+
+
+/* 
+
+1) Header & Namespace:
+
+#include<iostream> for input/output
+
+using namespace std; allows direct use of cin, cout
+
+2)Variable Declaration:
+
+int a, b for user inputs
+
+int temp as helper for swapping
+
+3)Input Handling:
+
+cin >> a >> b; takes both numbers from user
+
+4)Swapping Logic:
+
+temp = a; a = b; b = temp; — standard 3-step swap using temp variable
+
+5)Program Flow:
+Input → Swapping → Output → End
+
+
+BONUS: Swap Without Temp  
+a = a + b;
+b = a - b;
+a = a - b;
+ 
+Enter first number (a): 5
+Enter second number (b): 10
+
+After Swapping:
+a = 10
+b = 5
+ */
+
+
+/* Class Rectangle – with length & width */
+
+#include<iostream>
+using namespace std;
+
+class Rectangle {
+    private:
+        float length, width;
+
+    public:
+        void getData() {
+            cout << "Enter length of rectangle: ";
+            cin >> length;
+            cout << "Enter width of rectangle: ";
+            cin >> width;
+        }
+
+        void display() {
+            float area = length * width;
+            float perimeter = 2 * (length + width);
+            cout << "\nArea of Rectangle: " << area;
+            cout << "\nPerimeter of Rectangle: " << perimeter << endl;
+        }
+};
+
+int main() {
+    Rectangle r;
+    r.getData();
+    r.display();
+    return 0;
+}
+
+
+/* 
+
+1)Class Definition
+Class Rectangle has two private members: length & width
+
+2)Member Functions
+getData() takes input
+display() calculates and shows area & perimeter
+
+3)Formulas
+Area = length × width
+Perimeter = 2 × (length + width)
+
+4)Object Use
+Object r is used to call class functions
+
+5)Program Flow
+Input → Class Functions → Output → End
+
+Enter length of rectangle: 5
+Enter width of rectangle: 4
+
+Area of Rectangle: 20
+Perimeter of Rectangle: 18
+ */ 
+
+/* Class Circle – Area & Circumference */
+
+#include<iostream>
+using namespace std;
+
+class Circle {
+    private:
+        float radius;
+
+    public:
+        void getData() {
+            cout << "Enter radius of circle: ";
+            cin >> radius;
+        }
+
+        void display() {
+            float area = 3.14 * radius * radius;
+            float circumference = 2 * 3.14 * radius;
+            cout << "\nArea of Circle: " << area;
+            cout << "\nCircumference of Circle: " << circumference << endl;
+        }
+};
+int main() {
+    Circle c;
+    c.getData();
+    c.display();
+    return 0;
+}
+ 
+
+/* 
+
+1)Class Definition
+Class Circle has private member radius
+
+2)Member Functions
+getData() for input
+display() computes and shows area and circumference
+
+3)Formulas
+Area = 3.14 × r²
+Circumference = 2 × 3.14 × r
+
+4)Object Use
+Object c is used to access class methods
+
+5)Program Flow
+Input → Calculation → Output → End
+
+Enter radius of circle: 3
+
+Area of Circle: 28.26
+Circumference of Circle: 18.84
+ */
+
+/* Q23: Define a class Student that stores name, roll number, and marks */
+
+#include<iostream>
+using namespace std;
+
+class Student{
+    private:
+        string name;
+        int roll;
+        float marks;
+    public:
+        void getdata(){
+            cout<<"\nEnter Student Name: ";
+             getline(cin,name);
+            cout<<"\nEnter Roll Number: ";
+            cin>>roll;
+            cout<<"\nEnter Marks: ";
+            cin>>marks;
+        }
+    void displaydata(){
+        cout<<"\nName   :   "<<name;
+        cout<<"\nRollNumber:  "<<roll;
+        cout<<"\nMarks:  "<<marks;
+        
+    }
+};
+
+int main(){
+    Student s1;
+    s1.getdata();
+    s1.displaydata();
+    return 0;
+}
+
+/* 
+
+1)Class Declaration:
+class Student is created
+It has 3 private data members: name, roll, marks
+
+2)Member Functions:
+getData() to input student details
+displayData() to output the stored details
+
+3)Input Handling:
+getline(cin, name) for multi-word name
+
+4)Object Creation & Use:
+Student s1; creates object
+Member functions are accessed with dot operator s1.getData()
+
+5)Program Flow:
+Input → Store in object → Output using display → End
+    
+  Enter Student Name: Singh Kashish
+Enter Roll Number: 22
+Enter Marks: 98
+
+Name   :   Singh Kashish
+RollNumber:  22
+Marks:  98
+
+  
+  */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

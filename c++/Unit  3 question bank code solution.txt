@@ -1,0 +1,860 @@
+/* Q.21 Program: Student Class with Default Constructor */
+
+
+#include<iostream>
+using namespace std;
+
+class Student {
+    string name;
+    int age;
+
+    public:
+        // Default Constructor
+        Student() {
+            name = "Alice";
+            age = 18;
+        }
+
+        void putdata() {
+            cout << "\nDetails Of Student:\n";
+            cout << "NAME: " << name;
+            cout << "\nAGE: " << age;
+        }
+};
+
+int main() {
+    Student ss;       // Object created → default constructor called
+    ss.putdata();     // Display default values
+    return 0;
+}
+
+/*
+
+1) Class Declaration:
+   - Class Student has private members: name and age.
+   - Default constructor sets name = "Alice", age = 18.
+
+2) Member Functions:
+   - putdata(): Displays student details.
+
+3) Program Flow:
+   - Create object → constructor automatically assigns default values → display output.
+
+Output:
+Details Of Student:
+NAME: Alice
+AGE: 18
+
+*/
+
+
+/* Q.22 Program: Class Book using Parameterized Constructor */
+
+
+#include<iostream>
+using namespace std;
+
+class Book {
+    string title, author;
+    float price;
+
+public:
+    // Parameterized Constructor
+    Book(string m, string n, float p) {
+        title = m;
+        author = n;
+        price = p;
+    }
+
+    void putdata() {
+        cout << "\nDetails Of Book:\n";
+        cout << "TITLE: " << title << endl;
+        cout << "AUTHOR: " << author << endl;
+        cout << "PRICE: $ " << price << endl;
+    }
+};
+
+int main() {
+    // Object creation with parameterized constructor
+    Book bb("Ratan Tata", "Shivaji Patil", 75.95);
+    bb.putdata(); // Display details
+    return 0;
+}
+
+/*
+
+1) Class Declaration:
+Book class has private members: title, author, price.
+
+2) Parameterized Constructor:
+Book(string, string, float) initializes the title, author, and price at object creation.
+
+3) Member Function:
+putdata() displays all the book details.
+
+4) Object in main():
+Book bb is created with initial values.
+bb.putdata() prints the book info.
+
+5) Program Flow:
+Start → Object created using constructor → Details displayed → End.
+
+Output:
+Details Of Book:
+TITLE: Ratan Tata
+AUTHOR: Shivaji Patil
+PRICE: $ 75.95
+
+/* Q.23 Program: Constructor Overloading in Rectangle Class */
+
+
+
+#include<iostream>
+using namespace std;
+
+class Rectangle {
+    int length;
+    float breadth;
+
+public:
+    // Default constructor
+    Rectangle() {
+        length = 0;
+        breadth = 0.0;
+    }
+
+    // Constructor with one parameter (length)
+    Rectangle(int l) {
+        length = l;
+        breadth = 0.0;
+    }
+
+    // Constructor with two parameters (length and breadth)
+    Rectangle(int l, float b) {
+        length = l;
+        breadth = b;
+    }
+
+    // Member function to input values
+    void input() {
+        cout << "\nEnter Length: ";
+        cin >> length;
+        cout << "Enter Breadth: ";
+        cin >> breadth;
+    }
+
+    // Member function to display values
+    void display() {
+        cout << "\nRectangle Details:";
+        cout << "\nLength = " << length;
+        cout << "\nBreadth = " << breadth;
+        cout << "\nArea = " << length * breadth;
+    }
+};
+
+int main() {
+    Rectangle r1;             // Default constructor
+    Rectangle r2(10);         // Constructor with one parameter
+    Rectangle r3(5, 6.5);     // Constructor with two parameters
+
+    cout << "\nUsing Default Constructor:";
+    r1.input();
+    r1.display();
+
+    cout << "\n\nUsing Constructor with One Parameter:";
+    r2.display();
+
+    cout << "\n\nUsing Constructor with Two Parameters:";
+    r3.display();
+
+    return 0;
+}
+
+/*
+
+1) Class Declaration:
+Rectangle class has two private members: int length and float breadth.
+
+2) Constructors:
+- Rectangle(): Sets length and breadth to 0.
+- Rectangle(int): Sets length to given value, breadth to 0.
+- Rectangle(int, float): Sets both length and breadth.
+
+3) Member Functions:
+- input(): Allows user to enter values.
+- display(): Shows length, breadth, and area.
+
+4) Object Creation:
+- r1 uses default constructor and gets input.
+- r2 and r3 use overloaded constructors directly.
+
+5) Program Flow:
+Start → Create objects → Call appropriate constructors → Input/display values → End
+
+Sample Output:
+Using Default Constructor:
+Enter Length: 4
+Enter Breadth: 3.5
+Rectangle Details:
+Length = 4
+Breadth = 3.5
+Area = 14
+
+Using Constructor with One Parameter:
+Length = 10
+Breadth = 0
+Area = 0
+
+Using Constructor with Two Parameters:
+Length = 5
+Breadth = 6.5
+Area = 32.5
+
+
+
+/* Program: Demonstration of Parameterized and Copy Constructors */
+
+#include<iostream>
+using namespace std;
+
+class Example {
+    int a, b;
+public:
+    // Parameterized Constructor
+    Example(int x, int y) {
+        a = x;
+        b = y;
+        cout << "\nI am Parameterized Constructor";
+    }
+
+    // Copy Constructor
+    Example(const Example& obj) {
+        a = obj.a;
+        b = obj.b;
+        cout << "\nI am Copy Constructor";
+    }
+
+    void Display() {
+        cout << "\nValues: " << a << "\t" << b;
+    }
+};
+
+int main() {
+    Example Object(10, 20);        // Parameterized constructor called
+    Example Object2(Object);       // Copy constructor called
+    Example Object3 = Object;      // Copy constructor called again
+
+    Object.Display();
+    Object2.Display();
+    Object3.Display();
+    return 0;
+}
+
+/* 
+
+Object(10, 20) → Calls Parameterized Constructor, initializes a = 10, b = 20.
+
+Object2(Object) → Calls Copy Constructor, copies values from Object.
+
+Object3 = Object → Also calls Copy Constructor, as per C++ rules.
+
+All three objects hold same values → a = 10, b = 20.
+
+Display() is called for all three → Same output printed.
+
+Program Flow:
+Start → Create object with parameterized constructor → Create 2 more objects using copy constructor → Display all values → End
+
+
+Output:
+I am Parameterized Constructor
+I am Copy Constructor
+I am Copy Constructor
+Values: 10	20
+Values: 10	20
+Values: 10	20
+
+*/
+
+
+/* Program: Constructor and Destructor in a Class */
+
+
+#include<iostream>
+using namespace std;
+
+class BaseClass {
+public:
+    // Constructor
+    BaseClass() {
+        cout << "Constructor of the BaseClass : Object Created" << endl;
+    }
+
+    // Destructor
+    ~BaseClass() {
+        cout << "Destructor of the BaseClass : Object Destroyed" << endl;
+    }
+};
+
+int main() {
+    BaseClass des;  // Object created
+    return 0;
+}
+
+/* 
+ Explanation:
+When object des is created in main(), the constructor is called automatically → displays creation message.
+
+When the program ends (or object goes out of scope), the destructor is called → displays destruction message.
+
+Program Flow:
+Start → Object created → Constructor runs → Program ends → Destructor runs → End
+
+Constructor of the BaseClass : Object Created
+Destructor of the BaseClass : Object Destroyed
+
+*/
+
+/* Q. Circle Class with Overloaded Constructors */
+
+#include<iostream>
+using namespace std;
+
+class Circle {
+private:
+    float radius;
+
+public:
+    // Default Constructor
+    Circle() {
+        radius = 1;
+        cout << "\nDefault Constructor Called";
+    }
+
+    // Parameterized Constructor
+    Circle(float r) {
+        radius = r;
+        cout << "\nParameterized Constructor Called";
+    }
+
+    // Copy Constructor
+    Circle(const Circle &c) {
+        radius = c.radius;
+        cout << "\nCopy Constructor Called";
+    }
+
+    // Function to calculate area
+    void displayArea() {
+        float area = 3.14 * radius * radius;
+        cout << "\nArea of Circle: " << area;
+    }
+};
+
+int main() {
+    Circle c1;              // Default Constructor
+    Circle c2(5.5);         // Parameterized Constructor
+    Circle c3 = c2;         // Copy Constructor
+
+    c1.displayArea();
+    c2.displayArea();
+    c3.displayArea();
+
+    return 0;
+}
+
+
+/* 
+
+Explanation:
+1)Class & Members
+radius: private member
+Three constructors: default, parameterized, copy
+One member function: displayArea(), calculates and displays the area.
+
+2)Constructor Overloading
+Default → sets radius = 1
+Parameterized → takes user value Initializes the radius
+Copy → copies radius from another object of an existing Circle
+
+3)Program Flow
+Create c1 → default constructor
+Create c2 with value → parameterized constructor
+Create c3 from c2 → copy constructor
+Then area is calculated for all three
+
+The constructor messages are printed as objects are created.
+
+The area of the circle is computed using the formula 3.14 * r * r  where 𝑟
+r is the radius.
+
+OUTPUT: 
+Default Constructor Called
+Parameterized Constructor Called
+Copy Constructor Called
+Area of Circle: 3.14
+Area of Circle: 94.985
+Area of Circle: 94.985
+*/ 
+
+
+/* Q. Time Class with Constructors and Conversion to Seconds */
+
+#include<iostream>
+using namespace std;
+
+class Time {
+private:
+    int hours, minutes, seconds;
+
+public:
+    // Default Constructor
+    Time() {
+        hours = 0;
+        minutes = 0;
+        seconds = 0;
+        cout << "\nDefault Constructor Called";
+    }
+
+    // Parameterized Constructor
+    Time(int h, int m, int s) {
+        hours = h;
+        minutes = m;
+        seconds = s;
+        cout << "\nParameterized Constructor Called";
+    }
+
+    // Copy Constructor
+    Time(const Time &t) {
+        hours = t.hours;
+        minutes = t.minutes;
+        seconds = t.seconds;
+        cout << "\nCopy Constructor Called";
+    }
+
+    // Display Time
+    void displayTime() {
+        cout << "\nTime: " 
+             << (hours < 10 ? "0" : "") << hours << ":" 
+             << (minutes < 10 ? "0" : "") << minutes << ":" 
+             << (seconds < 10 ? "0" : "") << seconds;
+    }
+
+    // Convert to total seconds
+    int toSeconds() {
+        return hours * 3600 + minutes * 60 + seconds;
+    }
+};
+
+int main() {
+    Time t1;                 // Default constructor
+    Time t2(2, 30, 45);      // Parameterized constructor
+    Time t3 = t2;            // Copy constructor
+
+    t1.displayTime();
+    cout << "\nTotal Seconds: " << t1.toSeconds();
+
+    t2.displayTime();
+    cout << "\nTotal Seconds: " << t2.toSeconds();
+
+    t3.displayTime();
+    cout << "\nTotal Seconds: " << t3.toSeconds();
+
+    return 0;
+}
+
+/* 
+
+1) Class & Members:
+   - Private members: hours, minutes, seconds.
+   - Constructors: default (00:00:00), parameterized, and copy constructor.
+
+2) Member Functions:
+   - displayTime(): Displays time in HH:MM:SS format.
+   - toSeconds(): Converts time into total seconds.
+
+3) Program Flow:
+   - t1 → created using default constructor (00:00:00).
+   - t2 → created using parameterized constructor (02:30:45).
+   - t3 → created using copy constructor from t2.
+   - Each time is displayed and converted to seconds.
+
+4) Output:
+Default Constructor Called
+Parameterized Constructor Called
+Copy Constructor Called
+Time: 00:00:00
+Total Seconds: 0
+Time: 02:30:45
+Total Seconds: 9045
+Time: 02:30:45
+Total Seconds: 9045
+
+*/
+
+
+
+ANOTHER METHOD 
+
+/* Q. Time Class with Constructor Overloading and Time Conversion */
+
+#include <iostream>
+using namespace std;
+
+class Time {
+private:
+    int hours, minutes, seconds;
+
+public:
+    // Default constructor
+    Time() {
+        hours = 0;
+        minutes = 0;
+        seconds = 0;
+        cout << "Default constructor called: Time set to 00:00:00" << endl;
+    }
+
+    // Parameterized constructor
+    Time(int h, int m, int s) {
+        hours = h;
+        minutes = m;
+        seconds = s;
+        cout << "Parameterized constructor called: Time set to " 
+             << hours << ":" << minutes << ":" << seconds << endl;
+    }
+
+    // Copy constructor
+    Time(const Time& t) {
+        hours = t.hours;
+        minutes = t.minutes;
+        seconds = t.seconds;
+        cout << "Copy constructor called: Time copied from another object: " 
+             << hours << ":" << minutes << ":" << seconds << endl;
+    }
+
+    // Display time
+    void displayTime() {
+        cout << "Time: " << hours << ":" << minutes << ":" << seconds << endl;
+    }
+
+    // Convert to total seconds
+    int toTotalSeconds() {
+        return (hours * 3600) + (minutes * 60) + seconds;
+    }
+};
+
+int main() {
+    Time time1;
+    time1.displayTime();
+    cout << "Total seconds in time1: " << time1.toTotalSeconds() << endl;
+
+    Time time2(2, 45, 30);
+    time2.displayTime();
+    cout << "Total seconds in time2: " << time2.toTotalSeconds() << endl;
+
+    Time time3 = time2;
+    time3.displayTime();
+    cout << "Total seconds in time3: " << time3.toTotalSeconds() << endl;
+
+    return 0;
+}
+
+
+/* 
+
+1) Class Design:
+   - Private members: hours, minutes, seconds.
+   - Constructors:
+     → Default: sets all to 0.
+     → Parameterized: sets given values.
+     → Copy: copies another Time object.
+
+2) Member Functions:
+   → displayTime(): shows time in HH:MM:SS format.
+   → toTotalSeconds(): returns total time in seconds.
+
+3) Program Flow:
+   - time1: uses default constructor (00:00:00)
+   - time2: uses parameterized constructor (2:45:30)
+   - time3: copy of time2
+   - Display time & convert to seconds.
+
+4) Output:
+Default constructor called: Time set to 00:00:00  
+Time: 0:0:0  
+Total seconds in time1: 0  
+
+Parameterized constructor called: Time set to 2:45:30  
+Time: 2:45:30  
+Total seconds in time2: 9930  
+
+Copy constructor called: Time copied from another object: 2:45:30  
+Time: 2:45:30  
+Total seconds in time3: 9930  
+
+*/
+
+
+
+/* Q. Program to demonstrate dynamic memory allocation and deallocation */
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    // Allocate memory for a single integer
+    int* num = new int;
+    *num = 25;
+
+    cout << "Value stored in dynamically allocated integer: " << *num << endl;
+
+    // Allocate memory for an array of 5 integers
+    int* arr = new int[5];
+    for (int i = 0; i < 5; i++) {
+        arr[i] = i + 1;
+    }
+
+    cout << "Values stored in dynamically allocated array: ";
+    for (int i = 0; i < 5; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+
+    // Freeing the allocated memory
+    delete num;      // Deallocating single integer
+    delete[] arr;    // Deallocating array
+
+    return 0;
+}
+
+/*
+ Explanation:
+1) Dynamic Allocation:
+
+new int allocates memory for a single integer.
+new int[5] allocates memory for an array of 5 integers.
+Values are assigned and accessed using pointers.
+
+2)Deallocation:
+
+delete is used to release memory allocated for a single variable.
+delete[] is used for arrays.
+
+3) Program Flow:
+
+A single integer is dynamically created and assigned the value 25.
+Then an array is dynamically created and filled with values from 1 to 5.
+Memory is deallocated properly at the end to avoid memory leaks.
+
+OUTPUT: 
+
+Value stored in dynamically allocated integer: 25
+Values stored in dynamically allocated array: 1 2 3 4 5
+
+*/
+
+
+/* Q. Program to Demonstrate Constructor Overloading for Subtraction */
+
+#include <iostream>
+using namespace std;
+
+class Subtract {
+private:
+    int a, b;
+
+public:
+    // Default Constructor
+    Subtract() {
+        a = 0;
+        b = 0;
+        cout << "\nDefault Constructor Called";
+    }
+
+    // Constructor with one parameter
+    Subtract(int x) {
+        a = x;
+        b = 0;
+        cout << "\nSingle Parameter Constructor Called";
+    }
+
+    // Constructor with two parameters
+    Subtract(int x, int y) {
+        a = x;
+        b = y;
+        cout << "\nTwo Parameter Constructor Called";
+    }
+
+    // Function to perform subtraction
+    void displaySubtraction() {
+        cout << "\nSubtraction (a - b): " << (a - b);
+    }
+};
+
+int main() {
+    Subtract s1;         // Default Constructor
+    s1.displaySubtraction();
+
+    Subtract s2(10);     // One-parameter Constructor
+    s2.displaySubtraction();
+
+    Subtract s3(20, 7);  // Two-parameter Constructor
+    s3.displaySubtraction();
+
+    return 0;
+}
+
+
+/*
+Explanation:
+
+1) Constructor Overloading:
+   - Same class name with different number of parameters.
+   - Default → sets both to 0.
+   - One param → second defaults to 0.
+   - Two params → both set by user.
+
+2) displaySubtraction() subtracts b from a and prints the result.
+
+3) Output:
+
+Default Constructor Called
+Subtraction (a - b): 0
+Single Parameter Constructor Called
+Subtraction (a - b): 10
+Two Parameter Constructor Called
+Subtraction (a - b): 13
+*/
+
+
+/* Q. Constructor Overloading Using Different Types of Parameters - Addition */
+
+#include <iostream>
+using namespace std;
+
+class Add {
+private:
+    int intSum;
+    float floatSum;
+
+public:
+    // Constructor with two int parameters
+    Add(int a, int b) {
+        intSum = a + b;
+        cout << "\nInt Constructor Called";
+    }
+
+    // Constructor with one int and one float parameter
+    Add(int a, float b) {
+        floatSum = a + b;
+        cout << "\nInt-Float Constructor Called";
+    }
+
+    // Constructor with two float parameters
+    Add(float a, float b) {
+        floatSum = a + b;
+        cout << "\nFloat Constructor Called";
+    }
+
+    // Display result
+    void display() {
+        if (intSum != 0)
+            cout << "\nSum (int): " << intSum;
+        else
+            cout << "\nSum (float): " << floatSum;
+    }
+};
+
+int main() {
+    Add a1(5, 10);        // int, int
+    a1.display();
+
+    Add a2(7, 3.5f);      // int, float
+    a2.display();
+
+    Add a3(4.5f, 2.5f);   // float, float
+    a3.display();
+
+    return 0;
+}
+
+
+/*
+✨ Explanation:
+
+1) Constructor Overloading:
+   - Same class name, different parameter types:
+     a) int, int
+     b) int, float
+     c) float, float
+
+2) Sum is calculated based on constructor type and stored accordingly.
+
+3) Output:
+
+Int Constructor Called
+Sum (int): 15
+Int-Float Constructor Called
+Sum (float): 10.5
+Float Constructor Called
+Sum (float): 7
+
+*/
+
+/* Q. Constructor Overloading - Different Order of Parameters */
+
+#include <iostream>
+using namespace std;
+
+class Add {
+private:
+    float sum;
+
+public:
+    // Constructor with int, float
+    Add(int a, float b) {
+        sum = a + b;
+        cout << "\nConstructor (int, float) called.";
+    }
+
+    // Constructor with float, int
+    Add(float a, int b) {
+        sum = a + b;
+        cout << "\nConstructor (float, int) called.";
+    }
+
+    void display() {
+        cout << "\nSum: " << sum << endl;
+    }
+};
+
+int main() {
+    Add obj1(5, 2.5f);   // int, float
+    obj1.display();
+
+    Add obj2(3.5f, 4);   // float, int
+    obj2.display();
+
+    return 0;
+}
+
+/* 1) Two constructors are defined with same number and types of parameters,
+   but their **order is different**:
+   - (int, float)
+   - (float, int)
+
+2) Based on the order of arguments passed during object creation,
+   the correct constructor is called.
+
+3) Output:
+   Constructor (int, float) called.
+   Sum: 7.5
+   Constructor (float, int) called.
+   Sum: 7.5
+*/
+
+
+
+
+
+
+

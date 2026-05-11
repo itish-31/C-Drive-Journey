@@ -1,0 +1,563 @@
+/* Q.9 Virtual Function -Runtime Polymorphism
+
+Base Class: Shape -> Virtual Function area()
+Derived Classes: Circle,Rectangle -> override area()
+
+This Demonstrates how virtual functions allow dynamic binding */
+
+#include<iostream>
+using namespace std;
+
+//Base class
+class Shape{
+    public:
+    //Virtual Function
+    virtual void area(){
+        cout<<"\nArea Of Shape";
+    }
+};
+
+//Derived Class : Circle
+class Circle: public Shape{
+    private:
+    float radius;
+    public:
+    Circle(float r){
+        radius=r;
+    }
+    
+    void area() override{
+        float pi=3.14;//Manually Defined pi
+        float result = pi*radius*radius;
+        cout<<"\nArea Of Circle: "<<result;
+    }
+};
+
+//Derived Class Rectangle
+class Rectangle : public Shape{
+    private:
+    float length , width;
+    public:
+    Rectangle(float l , float w){
+        length=l;
+        width=w;
+    }
+    void area() override{
+        float result = length*width;
+        cout<<"\nArea Of Rectangle: "<<result;
+    }
+};
+
+//Main Function
+int main(){
+    Shape* shapePtr; //Base Class Pointer
+    
+    Circle c(5.0); //Circle Object
+    Rectangle r(4.2,6.2); //Rectangle Object
+    
+    //Pointing To Circle's object
+    shapePtr = &c;
+    shapePtr -> area();//Calls Circle Area
+    
+    //Pointing To Rectangle object
+    shapePtr = &r;
+    shapePtr -> area(); //Calls Rectangle Area
+    
+    return 0;
+}
+
+/* 
+
+OUTPUT:
+
+Area Of Circle: 78.5
+Area Of Rectangle: 26.04
+
+Conclusion:
+-----------
+- Virtual functions enable polymorphic behavior.
+- The correct version of `area()` is called at runtime using base class pointer.
+- This technique is widely used in object-oriented design for flexibility and extensibility.
+*/
+
+
+
+/* 
+Q.11 Function Overriding in C++
+
+This program demonstrates function overriding.
+- Base class: Person
+- Derived class: Student
+- Function: displayDetails() is overridden in the derived class.
+
+It shows how the derived class provides its own version of a base class function.
+*/
+
+#include <iostream>
+using namespace std;
+
+// Base class
+class Person {
+public:
+    void displayDetails() {
+        cout << "\nThis is a Person.";
+    }
+};
+
+// Derived class
+class Student : public Person {
+public:
+    void displayDetails() {
+        cout << "\nThis is a Student.";
+    }
+};
+
+// Main Function
+int main() {
+    Person p;
+    Student s;
+
+    cout << "\nCalling base class function:";
+    p.displayDetails(); // Calls Person's version
+
+    cout << "\nCalling derived class function:";
+    s.displayDetails(); // Calls Student's overridden version
+
+    return 0;
+}
+
+/*
+OUTPUT:
+Calling base class function:
+This is a Person.
+Calling derived class function:
+This is a Student.
+
+Conclusion:
+------------
+- Both base and derived class have a function with the same name and parameters.
+- The derived class's function overrides the base class function.
+- Overriding enables specialized behavior in child classes.
+*/
+
+
+/* 
+Q. Divide-by-Zero Error Handling in C++
+
+This program demonstrates how to catch divide-by-zero errors using exception handling in C++.
+- The divide() function checks if the denominator is zero and throws an exception.
+- The exception is caught in the catch block and an error message is displayed.
+*/
+
+#include <iostream>
+using namespace std;
+
+// Function to perform division
+float divide(int numerator, int denominator) {
+    if (denominator == 0) {
+        throw "Error: Divide by zero!";  // Throw exception if denominator is zero
+    }
+    return static_cast<float>(numerator) / denominator; // Return the division result
+}
+
+// Main function
+int main() {
+    int numerator, denominator;
+    
+    cout << "Enter the numerator: ";
+    cin >> numerator;
+
+    cout << "Enter the denominator: ";
+    cin >> denominator;
+
+    try {
+        // Attempt division and catch any divide-by-zero errors
+        float result = divide(numerator, denominator);
+        cout << "Result: " << result << endl;
+    } catch (const char* error) {
+        // Handle divide-by-zero exception
+        cout << error << endl;
+    }
+
+    return 0;
+}
+
+/* 
+
+OUTPUT:
+Enter the numerator: 10
+Enter the denominator: 0
+Error: Divide by zero!
+
+Enter the numerator: 10
+Enter the denominator: 2
+Result: 5
+
+Conclusion:
+
+- The throw keyword is used to throw an exception when an error occurs (divide by zero).
+- The try block contains the code that might throw an exception.
+- The catch block catches the exception and displays an appropriate error message.
+
+*/
+
+
+/* 
+Q. Write Data to a File in C++
+
+This program demonstrates how to write data to a file in C++ using the ofstream class.
+- It opens a file named "output.txt" for writing.
+- If the file does not exist, it will be created.
+- It writes some text into the file.
+*/
+
+#include <iostream>
+#include <fstream>  // Required for file handling
+using namespace std;
+
+int main() {
+    // Create an ofstream object for writing to the file
+    ofstream outFile("output.txt");
+
+    // Check if the file is opened successfully
+    if (!outFile) {
+        cerr << "Error: Could not open the file for writing!" << endl;
+        return 1;  // Exit if the file cannot be opened
+    }
+
+    // Writing data to the file
+    outFile << "Hello, this is a sample text written to a file!" << endl;
+    outFile << "This is another line of text." << endl;
+    outFile << "File handling in C++ is easy with fstream." << endl;
+
+    // Close the file after writing
+    outFile.close();
+
+    // Notify the user
+    cout << "Data has been successfully written to 'output.txt'." << endl;
+
+    return 0;
+}
+
+/* 
+
+OUTPUT:
+
+Hello, this is a sample text written to a file!
+This is another line of text.
+File handling in C++ is easy with fstream.
+
+Explanation:
+1)ofstream outFile("output.txt");:
+This creates an ofstream object called outFile that opens the file output.txt for writing. If the file does not exist, it will be created. If it exists, it will be overwritten.
+
+2)File Check:
+if (!outFile): This checks whether the file was opened successfully. If not, an error message is displayed and the program exits.
+
+3)Writing to File:
+The << operator is used to write data to the file. Here, three lines of text are written to output.txt.
+
+4)Closing the File:
+After writing the data, the file is closed using the close() method.
+
+5)Success Message:
+A message is displayed to the user indicating that the data has been written successfully.
+
+
+*/
+
+
+
+
+/* 
+Q. Reading from a File in C++
+
+This program demonstrates how to read data from a file in C++ using the ifstream class. 
+- It opens a file named "input.txt" for reading.
+- If the file doesn't exist or fails to open, it will display an error message.
+- It reads and displays each line from the file.
+*/
+
+#include <iostream>
+#include <fstream>  // Required for file handling
+#include <string>   // Required for string handling
+using namespace std;
+
+int main() {
+    // Create an ifstream object for reading from the file
+    ifstream inFile("input.txt");
+
+    // Check if the file is opened successfully
+    if (!inFile) {
+        cerr << "Error: Could not open the file for reading!" << endl;
+        return 1;  // Exit if the file cannot be opened
+    }
+
+    string line;
+    
+    // Read and display the content of the file line by line
+    while (getline(inFile, line)) {
+        cout << line << endl;
+    }
+
+    // Close the file after reading
+    inFile.close();
+
+    return 0;
+}
+
+/* 
+
+Explanation:
+
+1) File Opening:
+   - ifstream inFile("input.txt");` creates an input file stream object and opens "input.txt" for reading.
+   
+2) File Open Success Check:
+   - if (!inFile)` checks if the file was opened successfully. If not, it prints an error and exits.
+
+3) Reading from File:
+   - The program uses `getline(inFile, line)` to read the file line by line.
+   - Each line is stored in the variable `line`, and then printed to the console.
+
+4) Closing the File:
+   - After reading all lines, the file is closed with `inFile.close()`.
+
+5) Example:
+   - Given a file "input.txt" containing:
+     
+     Hello, this is a sample text from the input file.
+     This is the second line.
+     And here is the third line.
+     
+
+outputs:
+     
+     Hello, this is a sample text from the input file.
+     This is the second line.
+     And here is the third line.
+     
+*/
+
+
+
+/* 
+Q. Create a base class Shape with two double type values and member functions to input the data and 
+compute area() for calculating the area of a figure. Derive two classes Triangle and Rectangle. 
+Make computeArea() as a virtual function and redefine this function in the derived class to suit their requirements.
+
+This program demonstrates polymorphism and virtual functions in C++.
+*/
+
+#include<iostream>
+using namespace std;
+
+// Base class Shape
+class Shape {
+protected:
+    double length, breadth;  // for Rectangle (length and breadth)
+    double base, height;     // for Triangle (base and height)
+
+public:
+    // Virtual function to compute area
+    virtual void computeArea() = 0;  // Pure virtual function, making Shape an abstract class
+
+    // Function to input data
+    virtual void inputData() {
+        cout << "Enter length and breadth of rectangle: ";
+        cin >> length >> breadth;
+    }
+};
+
+// Derived class Triangle
+class Triangle : public Shape {
+public:
+    void inputData() override {
+        cout << "Enter base and height of triangle: ";
+        cin >> base >> height;
+    }
+
+    void computeArea() override {
+        double area = 0.5 * base * height;  // Area of Triangle = 0.5 * base * height
+        cout << "Area of Triangle: " << area << endl;
+    }
+};
+
+// Derived class Rectangle
+class Rectangle : public Shape {
+public:
+    void inputData() override {
+        cout << "Enter length and breadth of rectangle: ";
+        cin >> length >> breadth;
+    }
+
+    void computeArea() override {
+        double area = length * breadth;  // Area of Rectangle = length * breadth
+        cout << "Area of Rectangle: " << area << endl;
+    }
+};
+
+// Main function
+int main() {
+    // Pointers to base class Shape
+    Shape* shape;
+
+    // Create objects of derived classes
+    Triangle triangle;
+    Rectangle rectangle;
+
+    // Input and compute area for Triangle
+    shape = &triangle;
+    shape->inputData();    // Input data for triangle
+    shape->computeArea();  // Compute area of triangle
+
+    // Input and compute area for Rectangle
+    shape = &rectangle;
+    shape->inputData();    // Input data for rectangle
+    shape->computeArea();  // Compute area of rectangle
+
+    return 0;
+}
+
+/* 
+Explanation:
+1) Shape Class:
+   - `Shape` is an abstract class with a pure virtual function `computeArea()` making it a base class for the derived classes.
+   - It also has a function `inputData()` to get input from the user.
+
+2) Triangle Class:
+   - `Triangle` overrides the `inputData()` function to take the base and height for a triangle.
+   - The `computeArea()` function is redefined to compute the area of the triangle.
+
+3) Rectangle Class:
+   - `Rectangle` overrides the `inputData()` function to take the length and breadth for a rectangle.
+   - The `computeArea()` function is redefined to compute the area of the rectangle.
+
+4) Main Function:
+   - We create objects of `Triangle` and `Rectangle`, but use a pointer of type `Shape` to point to the objects.
+   - The `inputData()` and `computeArea()` functions are called polymorphically, based on the type of object.
+
+Output:
+Enter base and height of triangle: 5 4
+Area of Triangle: 10
+Enter length and breadth of rectangle: 6 3
+Area of Rectangle: 18
+
+
+
+*/
+
+
+
+
+
+/* 
+Q. User-defined Exception for Loan Eligibility
+
+This program checks whether a user is eligible for a loan based on three conditions:
+- User's age should be between 21 and 60 years.
+- User's monthly income should be above Rs. 30,000.
+- User must have a valid credit score of above 600.
+
+If any of these conditions are violated, a user-defined exception is thrown with an appropriate message.
+*/
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+// User-defined exception class for loan eligibility
+class LoanEligibilityException {
+public:
+    string message;
+    // Constructor to initialize the error message
+    LoanEligibilityException(const string& msg) : message(msg) {}
+};
+
+// Function to check loan eligibility
+void checkLoanEligibility(int age, float income, int creditScore) {
+    // Check if age is between 21 and 60
+    if (age < 21 || age > 60) {
+        throw LoanEligibilityException("Error: Age should be between 21 and 60.");
+    }
+    
+    // Check if monthly income is above Rs. 30,000
+    if (income < 30000) {
+        throw LoanEligibilityException("Error: Monthly income should be above Rs. 30,000.");
+    }
+    
+    // Check if credit score is above 600
+    if (creditScore <= 600) {
+        throw LoanEligibilityException("Error: Credit score should be above 600.");
+    }
+    
+    // If all criteria are met
+    cout << "Loan eligibility check passed. You are eligible for the loan." << endl;
+}
+
+int main() {
+    int age;
+    float income;
+    int creditScore;
+    
+    // Accept user input
+    cout << "Enter your age: ";
+    cin >> age;
+    cout << "Enter your monthly income (Rs): ";
+    cin >> income;
+    cout << "Enter your credit score: ";
+    cin >> creditScore;
+    
+    // Try to check loan eligibility
+    try {
+        checkLoanEligibility(age, income, creditScore);
+    } catch (LoanEligibilityException& e) {
+        // Catch and display the error message
+        cout << e.message << endl;
+    }
+    
+    return 0;
+}
+
+/* 
+
+OUTPUT:
+-------------------------
+Enter your age: 30
+Enter your monthly income (Rs): 35000
+Enter your credit score: 650
+Loan eligibility check passed. You are eligible for the loan.
+
+
+Explanation:
+1) LoanEligibilityException Class:
+A custom exception class that accepts an error message and stores it. This message is used when an exception is thrown.
+
+2)checkLoanEligibility Function:
+This function checks if the user's input meets the loan eligibility criteria.
+If the criteria are not met, the function throws a LoanEligibilitpyException with a specific message.
+If all criteria are met, it prints that the user is eligible for the loan.
+
+3)Main Function:
+The main function gets the user’s age, income, and credit score as input.
+It calls checkLoanEligibility() to validate the input. If any exception is thrown, it catches and displays the error message.
+
+Program Flow:
+User inputs their data.
+The program checks the eligibility criteria.
+If any condition fails, an exception is thrown, and the error message is displayed.
+If all conditions are satisfied, the program confirms loan eligibility.
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
